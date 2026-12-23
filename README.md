@@ -1,6 +1,6 @@
 # Infrastructure Automation & Deployment Engineering
 
-An end-to-end DevOps project demonstrating containerized application deployment, PostgreSQL integration, infrastructure provisioning with Terraform, and CI/CD automation using GitHub Actions.
+An end-to-end DevOps project demonstrating containerized application deployment, PostgreSQL integration, Infrastructure as Code using Terraform, and CI/CD automation with GitHub Actions.
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ This project demonstrates a practical DevOps workflow covering:
 - Docker Compose orchestration.
 - PostgreSQL database integration.
 - Infrastructure as Code using Terraform.
-- Automated testing with Pytest.
+- Automated application testing with Pytest.
 - CI/CD automation using GitHub Actions.
 - Docker image publishing to GitHub Container Registry (GHCR).
 - Application health checks and deployment verification.
@@ -90,6 +90,13 @@ Infrastructure-Automation/
 │       └── ci-cd.yml
 │
 ├── Screenshots/
+│   ├── Dashboard.PNG
+│   ├── DB Connected.PNG
+│   ├── Health check.PNG
+│   ├── postgres-logs.PNG
+│   ├── github-actions-success.PNG
+│   ├── terraform-validation.PNG
+│   └── GHCR-health-check.PNG
 │
 ├── Dockerfile
 ├── docker-compose.yml
@@ -102,7 +109,7 @@ Infrastructure-Automation/
 
 The Flask application and PostgreSQL database run as separate services using Docker Compose.
 
-**Implemented features:**
+### Implemented Features
 
 - Separate web and database containers.
 - Environment-based database configuration.
@@ -111,31 +118,31 @@ The Flask application and PostgreSQL database run as separate services using Doc
 - Container restart policies.
 - Internal service-to-service communication.
 
-### Run the application
+### Run the Application
 
 ```bash
 docker compose up -d --build
 ```
 
-Open:
+Open the application:
 
 ```text
 http://localhost:5001
 ```
 
-### Verify application health
+### Application Health Check
 
 ```text
 http://localhost:5001/health
 ```
 
-### Verify database connectivity
+### Database Connectivity Check
 
 ```text
 http://localhost:5001/db-check
 ```
 
-Expected database response:
+Expected response:
 
 ```json
 {
@@ -143,7 +150,7 @@ Expected database response:
 }
 ```
 
-### Stop services
+### Stop Services
 
 ```bash
 docker compose down
@@ -153,7 +160,7 @@ docker compose down
 
 Terraform configuration was created using the Azure Resource Manager provider.
 
-The configuration defines:
+### Infrastructure Resources Defined
 
 - Azure Resource Group.
 - Azure Container Registry.
@@ -165,7 +172,7 @@ The configuration defines:
 - Container Registry pull permissions.
 - Key Vault secret configuration.
 
-### Terraform commands
+### Terraform Commands
 
 Navigate to the Terraform directory:
 
@@ -173,19 +180,19 @@ Navigate to the Terraform directory:
 cd terraform
 ```
 
-Initialize:
+Initialize Terraform:
 
 ```bash
 terraform init
 ```
 
-Format:
+Format configuration:
 
 ```bash
 terraform fmt -recursive
 ```
 
-Validate:
+Validate configuration:
 
 ```bash
 terraform validate
@@ -197,27 +204,30 @@ Generate an execution plan:
 terraform plan
 ```
 
-**Important:** Terraform initialization, formatting, validation, and planning were completed successfully. The Azure infrastructure was not applied or provisioned.
+**Deployment Status:** Terraform initialization, formatting, validation, and planning were completed successfully. The Azure infrastructure was not applied or provisioned.
 
 ## 3. CI/CD Pipeline with GitHub Actions
 
-A GitHub Actions workflow automates application testing, Docker image building, image publishing, and Terraform validation.
+GitHub Actions automates application testing, Docker image building, image publishing, and Terraform validation.
 
-### Pipeline jobs
+### Pipeline Jobs
 
 **Job 1 – Application Testing**
+
 - Checkout repository.
 - Set up Python.
 - Install dependencies.
 - Execute Pytest.
 
 **Job 2 – Docker Build & Push**
+
 - Configure Docker Buildx.
 - Authenticate with GitHub Container Registry.
 - Build the Docker image.
 - Publish the image using the Git commit SHA as its tag.
 
 **Job 3 – Terraform Validation**
+
 - Set up Terraform.
 - Check Terraform formatting.
 - Initialize Terraform.
@@ -225,9 +235,9 @@ A GitHub Actions workflow automates application testing, Docker image building, 
 
 ### Container Registry
 
-The project uses GitHub Container Registry (GHCR) for image publishing.
+GitHub Container Registry (GHCR) is used for Docker image publishing.
 
-**Published image:**
+**Published Image:**
 
 ```text
 ghcr.io/shereen0128/infrastructure-automation/infrastructure-automation:139c4b331ab0fa825c1e4cb7aa05062316d8dbb4
@@ -245,7 +255,7 @@ Run the image locally:
 docker run -d --name infraauto-ghcr-test -p 5055:5000 ghcr.io/shereen0128/infrastructure-automation/infrastructure-automation:139c4b331ab0fa825c1e4cb7aa05062316d8dbb4
 ```
 
-Verify:
+Verify the application:
 
 ```text
 http://localhost:5055/health
@@ -262,7 +272,7 @@ Expected response:
 
 ## 4. Testing & Verification
 
-The following checks were performed:
+The following implementation checks were performed:
 
 | Test | Result |
 |---|---|
@@ -283,19 +293,22 @@ The following checks were performed:
 
 Azure infrastructure configuration has been prepared using Terraform, including Container Apps, Azure Container Registry, Key Vault, managed identity, and RBAC permissions.
 
-**Deployment status: Not applied.**
+**Deployment Status: Not Applied**
 
 Azure resources were intentionally not created during this implementation to avoid potentially chargeable cloud resources.
 
-Consequently:
+The following activities remain pending:
 
-- Azure Container Registry image publishing was not performed.
-- Azure Container Apps deployment was not performed.
-- Azure Key Vault integration was configured in code but not deployed or verified in Azure.
-- Azure OIDC-based deployment was not executed.
-- Azure revision rollback was not performed.
+- Azure Container Registry image publishing.
+- Azure Container Apps deployment.
+- Actual Azure Key Vault integration verification.
+- GitHub Actions OIDC authentication with Azure.
+- Azure deployment automation.
+- Azure revision rollback testing.
 
-GHCR was used as an alternative image registry to demonstrate automated Docker image publishing and local deployment verification without provisioning Azure resources.
+GHCR was used as an alternative image registry to demonstrate automated Docker image publishing and local container verification without provisioning Azure resources.
+
+GHCR does not replace Azure Container Registry for the Azure-specific assignment requirements.
 
 ## 6. Security Considerations
 
@@ -308,19 +321,39 @@ GHCR was used as an alternative image registry to demonstrate automated Docker i
 
 ## 7. Screenshots & Evidence
 
-The `Screenshots/` directory contains implementation evidence, including:
+The following screenshots demonstrate the application's implementation, database integration, CI/CD pipeline, Terraform validation, and GHCR image verification.
 
-- Application dashboard.
-- Database connectivity.
-- Application health check.
-- PostgreSQL logs.
-- GitHub Actions successful workflow.
-- Terraform validation.
-- GHCR image verification.
+### Application Dashboard
+
+![Application Dashboard](Screenshots/Dashboard.PNG)
+
+### Database Connectivity
+
+![Database Connected](Screenshots/DB%20Connected.PNG)
+
+### Application Health Check
+
+![Application Health Check](Screenshots/Health%20check.PNG)
+
+### PostgreSQL Logs
+
+![PostgreSQL Logs](Screenshots/postgres-logs.PNG)
+
+### GitHub Actions CI/CD Pipeline
+
+![GitHub Actions Success](Screenshots/github-actions-success.PNG)
+
+### Terraform Validation
+
+![Terraform Validation](Screenshots/terraform-validation.PNG)
+
+### GHCR Image Health Verification
+
+![GHCR Health Check](Screenshots/GHCR-health-check.PNG)
 
 ## 8. Future Improvements
 
-- Provision and deploy the infrastructure in Azure.
+- Provision and deploy infrastructure in Azure.
 - Configure Azure Container Registry authentication.
 - Implement GitHub Actions OIDC authentication with Azure.
 - Deploy the Flask application to Azure Container Apps.
@@ -334,4 +367,4 @@ The `Screenshots/` directory contains implementation evidence, including:
 
 ---
 
-**Project Status:** Local containerization, database integration, Terraform configuration and CI/CD image publishing completed. Azure deployment remains pending.
+**Project Status:** Docker containerization, PostgreSQL integration, Terraform configuration and validation, CI/CD testing, GHCR image publishing, and local image verification completed. Azure deployment remains pending.
