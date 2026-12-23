@@ -1,26 +1,66 @@
 # Infrastructure Automation & Deployment Engineering
 
-An end-to-end DevOps project demonstrating application containerization, database integration, infrastructure as code, and CI/CD automation using Docker, PostgreSQL, Terraform, Azure, and GitHub Actions.
+An end-to-end DevOps project demonstrating containerized application deployment, PostgreSQL integration, infrastructure provisioning with Terraform, and CI/CD automation using GitHub Actions.
 
 ## Project Overview
 
-This project automates the deployment workflow of a Flask-based web application. Docker Compose runs the application and PostgreSQL database as separate services, Terraform defines the Azure infrastructure, and GitHub Actions automates testing and Docker image builds.
+This project demonstrates a practical DevOps workflow covering:
+
+- Docker-based application containerization.
+- Docker Compose orchestration.
+- PostgreSQL database integration.
+- Infrastructure as Code using Terraform.
+- Automated testing with Pytest.
+- CI/CD automation using GitHub Actions.
+- Docker image publishing to GitHub Container Registry (GHCR).
+- Application health checks and deployment verification.
+
+## Architecture
+
+```text
+             Developer
+                 |
+                 v
+            GitHub Repo
+                 |
+                 v
+          GitHub Actions
+                 |
+        +--------+--------+
+        |                 |
+        v                 v
+   Run Pytest       Terraform Validate
+        |
+        v
+   Docker Build
+        |
+        v
+   GitHub Container Registry
+        |
+        v
+   Docker Container
+        |
+        v
+   Flask Application
+        |
+        v
+      PostgreSQL
+```
 
 ## Technology Stack
 
-| Category | Technologies |
+| Technology | Purpose |
 |---|---|
-| Application | Python, Flask |
-| Database | PostgreSQL |
-| Containerization | Docker, Docker Compose |
-| Infrastructure as Code | Terraform |
-| Cloud Platform | Microsoft Azure |
-| Container Registry | Azure Container Registry (ACR) |
-| Deployment Platform | Azure Container Apps |
-| Secrets Management | Azure Key Vault |
-| CI/CD | GitHub Actions |
-| Testing | Pytest |
-| Production Server | Gunicorn |
+| Python / Flask | Web application |
+| PostgreSQL | Database |
+| Docker | Application containerization |
+| Docker Compose | Multi-container orchestration |
+| Terraform | Infrastructure as Code |
+| AzureRM Provider | Azure infrastructure configuration |
+| GitHub Actions | CI/CD automation |
+| GitHub Container Registry | Docker image storage |
+| Pytest | Application testing |
+| Gunicorn | Production WSGI server |
 
 ## Project Structure
 
@@ -39,7 +79,8 @@ Infrastructure-Automation/
 │   ├── providers.tf
 │   ├── variables.tf
 │   ├── main.tf
-│   └── outputs.tf
+│   ├── outputs.tf
+│   └── .terraform.lock.hcl
 │
 ├── tests/
 │   └── test_app.py
@@ -49,12 +90,6 @@ Infrastructure-Automation/
 │       └── ci-cd.yml
 │
 ├── Screenshots/
-│   ├── Dashboard.PNG
-│   ├── DB Connected.PNG
-│   ├── github-actions-success.PNG
-│   ├── Health check.PNG
-│   ├── postgres-logs.PNG
-│   └── terraform-validation.PNG
 │
 ├── Dockerfile
 ├── docker-compose.yml
@@ -63,218 +98,240 @@ Infrastructure-Automation/
 └── README.md
 ```
 
-## Application Features
+## 1. Docker Compose & PostgreSQL
 
-- Flask-based web application.
-- Application health-check endpoint.
-- PostgreSQL database connectivity endpoint.
-- Separate application and database containers.
+The Flask application and PostgreSQL database run as separate services using Docker Compose.
+
+**Implemented features:**
+
+- Separate web and database containers.
 - Environment-based database configuration.
-- Persistent PostgreSQL storage using a Docker named volume.
-- Gunicorn as the production WSGI server.
+- PostgreSQL named volume for persistent data.
+- Database health check.
+- Container restart policies.
+- Internal service-to-service communication.
 
-## Run the Application Locally
-
-### Prerequisites
-
-- Docker Desktop
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Shereen0128/Infrastructure-Automation.git
-cd Infrastructure-Automation
-```
-
-### 2. Build and Start Services
+### Run the application
 
 ```bash
 docker compose up -d --build
 ```
 
-### 3. Verify Running Containers
+Open:
 
-```bash
-docker compose ps
+```text
+http://localhost:5001
 ```
 
-### 4. Access the Application
+### Verify application health
 
-| Endpoint | URL |
-|---|---|
-| Application Dashboard | http://localhost:5001 |
-| Health Check | http://localhost:5001/health |
-| Database Check | http://localhost:5001/db-check |
-
-### 5. View Application Logs
-
-```bash
-docker compose logs -f
+```text
+http://localhost:5001/health
 ```
 
-### 6. Stop Services
+### Verify database connectivity
+
+```text
+http://localhost:5001/db-check
+```
+
+Expected database response:
+
+```json
+{
+  "database": "connected"
+}
+```
+
+### Stop services
 
 ```bash
 docker compose down
 ```
 
-To remove containers and the persistent database volume:
+## 2. Terraform Infrastructure as Code
 
-```bash
-docker compose down -v
-```
+Terraform configuration was created using the Azure Resource Manager provider.
 
-**Note:** Removing the volume also deletes the locally persisted PostgreSQL data.
+The configuration defines:
 
-## Testing
+- Azure Resource Group.
+- Azure Container Registry.
+- Azure Container Apps Environment.
+- Azure Container App.
+- Azure Key Vault.
+- User Assigned Managed Identity.
+- Key Vault RBAC role assignments.
+- Container Registry pull permissions.
+- Key Vault secret configuration.
 
-The application uses Pytest for automated testing.
+### Terraform commands
 
-Install dependencies:
-
-```bash
-python -m pip install -r app/requirements.txt
-```
-
-Run the test suite:
-
-```bash
-python -m pytest -v
-```
-
-The database endpoint is unit-tested using a mocked database connection. Actual PostgreSQL connectivity is verified separately through Docker Compose.
-
-## Infrastructure as Code — Terraform
-
-Terraform configuration is maintained in the `terraform/` directory.
-
-The planned Azure infrastructure includes:
-
-- Azure Resource Group
-- Azure Container Registry
-- Azure Container Apps Environment
-- Azure Container App
-
-Initialize Terraform:
+Navigate to the Terraform directory:
 
 ```bash
 cd terraform
+```
+
+Initialize:
+
+```bash
 terraform init
 ```
 
-Format the configuration:
+Format:
 
 ```bash
-terraform fmt
+terraform fmt -recursive
 ```
 
-Validate the configuration:
+Validate:
 
 ```bash
 terraform validate
 ```
 
-Review the infrastructure plan:
+Generate an execution plan:
 
 ```bash
 terraform plan
 ```
 
-After confirming the Azure subscription, permissions, and estimated costs, infrastructure can be provisioned using:
+**Important:** Terraform initialization, formatting, validation, and planning were completed successfully. The Azure infrastructure was not applied or provisioned.
 
-```bash
-terraform apply
+## 3. CI/CD Pipeline with GitHub Actions
+
+A GitHub Actions workflow automates application testing, Docker image building, image publishing, and Terraform validation.
+
+### Pipeline jobs
+
+**Job 1 – Application Testing**
+- Checkout repository.
+- Set up Python.
+- Install dependencies.
+- Execute Pytest.
+
+**Job 2 – Docker Build & Push**
+- Configure Docker Buildx.
+- Authenticate with GitHub Container Registry.
+- Build the Docker image.
+- Publish the image using the Git commit SHA as its tag.
+
+**Job 3 – Terraform Validation**
+- Set up Terraform.
+- Check Terraform formatting.
+- Initialize Terraform.
+- Validate Terraform configuration.
+
+### Container Registry
+
+The project uses GitHub Container Registry (GHCR) for image publishing.
+
+**Published image:**
+
+```text
+ghcr.io/shereen0128/infrastructure-automation/infrastructure-automation:139c4b331ab0fa825c1e4cb7aa05062316d8dbb4
 ```
 
-## CI/CD — GitHub Actions
+Pull the image:
 
-GitHub Actions automates the continuous integration process.
+```bash
+docker pull ghcr.io/shereen0128/infrastructure-automation/infrastructure-automation:139c4b331ab0fa825c1e4cb7aa05062316d8dbb4
+```
 
-The current CI workflow includes:
+Run the image locally:
 
-1. Checking out the source code.
-2. Setting up the Python environment.
-3. Installing application dependencies.
-4. Running automated tests.
-5. Building the Docker image.
+```bash
+docker run -d --name infraauto-ghcr-test -p 5055:5000 ghcr.io/shereen0128/infrastructure-automation/infrastructure-automation:139c4b331ab0fa825c1e4cb7aa05062316d8dbb4
+```
 
-Workflow configuration:
+Verify:
 
-`.github/workflows/ci-cd.yml`
+```text
+http://localhost:5055/health
+```
 
-Pipeline execution can be monitored through the **Actions** tab of the GitHub repository.
+Expected response:
 
-<details>
-<summary>CI Pipeline Evidence</summary>
+```json
+{
+  "application": "Infrastructure Automation",
+  "status": "healthy"
+}
+```
 
-![Successful GitHub Actions Pipeline](Screenshots/github-actions-success.PNG)
+## 4. Testing & Verification
 
-</details>
+The following checks were performed:
 
-## Azure Deployment and Secrets Management
+| Test | Result |
+|---|---|
+| Flask application | Passed |
+| PostgreSQL connectivity | Passed |
+| Docker image build | Passed |
+| Docker Compose services | Passed |
+| Pytest application tests | Passed |
+| Terraform formatting | Passed |
+| Terraform validation | Passed |
+| GitHub Actions workflow | Passed |
+| GHCR image publishing | Passed |
+| GHCR image pull | Passed |
+| GHCR container startup | Passed |
+| Application health endpoint | Passed |
 
-The planned cloud deployment architecture uses Azure Container Apps and Azure Container Registry.
+## 5. Azure Deployment Status
 
-Azure Key Vault is intended for secure application-secret management, with managed identity and least-privilege access.
+Azure infrastructure configuration has been prepared using Terraform, including Container Apps, Azure Container Registry, Key Vault, managed identity, and RBAC permissions.
 
-Azure cloud deployment, Key Vault integration, and automated cloud delivery will be documented with verified configuration and deployment evidence once implemented.
+**Deployment status: Not applied.**
 
-## Project Screenshots
+Azure resources were intentionally not created during this implementation to avoid potentially chargeable cloud resources.
 
-### 1. Application Dashboard
+Consequently:
 
-The Flask application running successfully in the browser.
+- Azure Container Registry image publishing was not performed.
+- Azure Container Apps deployment was not performed.
+- Azure Key Vault integration was configured in code but not deployed or verified in Azure.
+- Azure OIDC-based deployment was not executed.
+- Azure revision rollback was not performed.
 
-![Application Dashboard](Screenshots/Dashboard.PNG)
+GHCR was used as an alternative image registry to demonstrate automated Docker image publishing and local deployment verification without provisioning Azure resources.
 
-### 2. Application Health Check
+## 6. Security Considerations
 
-Verifies that the application is running and responding successfully.
-
-![Application Health Check](Screenshots/Health%20check.PNG)
-
-### 3. PostgreSQL Database Connectivity
-
-Demonstrates successful connectivity between the Flask application and PostgreSQL.
-
-![Database Connected](Screenshots/DB%20Connected.PNG)
-
-### 4. PostgreSQL Container Logs
-
-Shows PostgreSQL container initialization and database readiness.
-
-![PostgreSQL Logs](Screenshots/postgres-logs.PNG)
-
-### 5. Terraform Validation
-
-Evidence of successful Terraform configuration validation.
-
-![Terraform Validation](Screenshots/terraform-validation.PNG)
-
-### 6. GitHub Actions Pipeline
-
-Evidence of the successful automated CI pipeline execution.
-
-![GitHub Actions Success](Screenshots/github-actions-success.PNG)
-
-## Security Considerations
-
-- Sensitive configuration must not be committed to Git.
-- Environment variables are used for database configuration.
-- Terraform state and variable files are excluded from version control.
+- Database credentials are configured through environment variables.
 - PostgreSQL is not exposed through a public host port.
-- Azure deployment should use managed identity and least-privilege permissions.
-- Cloud resources should be reviewed for cost and removed when no longer required.
+- Docker application runs as a non-root user.
+- Terraform state and variable files are excluded from Git.
+- Secrets and credentials should never be committed to the repository.
+- GitHub Actions uses the provided `GITHUB_TOKEN` for GHCR authentication.
 
-## Author
+## 7. Screenshots & Evidence
 
-**Shereen Hasnain**
+The `Screenshots/` directory contains implementation evidence, including:
 
-GitHub: [Shereen0128](https://github.com/Shereen0128)
+- Application dashboard.
+- Database connectivity.
+- Application health check.
+- PostgreSQL logs.
+- GitHub Actions successful workflow.
+- Terraform validation.
+- GHCR image verification.
 
-**Repository:** [Infrastructure-Automation](https://github.com/Shereen0128/Infrastructure-Automation)
+## 8. Future Improvements
+
+- Provision and deploy the infrastructure in Azure.
+- Configure Azure Container Registry authentication.
+- Implement GitHub Actions OIDC authentication with Azure.
+- Deploy the Flask application to Azure Container Apps.
+- Integrate Azure Key Vault with the deployed application.
+- Implement deployment verification and revision rollback.
+- Add automated monitoring and logging.
+
+## GitHub Repository
+
+[Infrastructure-Automation – GitHub](https://github.com/Shereen0128/Infrastructure-Automation)
 
 ---
 
-*Developed as a practical DevOps Infrastructure Automation and Deployment Engineering project.*
+**Project Status:** Local containerization, database integration, Terraform configuration and CI/CD image publishing completed. Azure deployment remains pending.
