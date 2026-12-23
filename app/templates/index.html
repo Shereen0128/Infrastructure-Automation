@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfraAuto | Infrastructure Automation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">☁</div>
+            <h1>InfraAuto</h1>
+            <p>Cloud Native</p>
+        </div>
+
+        <nav>
+            <a href="/" class="nav-link active">⌂ <span>Home</span></a>
+            <a href="#infrastructure" class="nav-link">⬡ <span>Infrastructure</span></a>
+            <a href="#monitoring" class="nav-link">▣ <span>Monitoring</span></a>
+            <a href="#about" class="nav-link">ⓘ <span>About</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="rocket">🚀</div>
+            <h3>Automate<br>Deploy<br>Scale</h3>
+            <span class="small-line"></span>
+            <p>DevOps Project<br>Task 02</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-title">
+                <span class="menu-icon">☰</span>
+                <h2>Infrastructure Automation</h2>
+            </div>
+            <div class="profile">
+                <span class="live-dot"></span>
+                <span>Local Environment</span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="welcome">👋 Welcome to</span>
+                <h1>Infrastructure Automation</h1>
+                <h3>Modern · Scalable · Cloud-Native</h3>
+                <p>
+                    A complete DevOps solution with Flask, PostgreSQL,
+                    Docker, and Terraform on Azure.
+                </p>
+                <a href="#about" class="primary-btn">🚀 View Project Details →</a>
+            </div>
+            <div class="hero-art">
+                <div class="cloud-icon">☁</div>
+                <div class="server-icon">▤</div>
+                <div class="shield-icon">✓</div>
+            </div>
+        </section>
+
+        <section class="status-grid" id="monitoring">
+
+            <div class="status-card blue">
+                <div class="status-icon">🚀</div>
+                <div>
+                    <h3>Application Status</h3>
+                    <h2>Running</h2>
+                    <p>Flask application</p>
+                </div>
+            </div>
+
+            <div class="status-card green">
+                <div class="status-icon">▤</div>
+                <div>
+                    <h3>Database Status</h3>
+                    <h2>Pending</h2>
+                    <p>PostgreSQL connection</p>
+                </div>
+            </div>
+
+            <div class="status-card purple">
+                <div class="status-icon">♥</div>
+                <div>
+                    <h3>Health Check</h3>
+                    <h2>Checking</h2>
+                    <p>Application health</p>
+                </div>
+            </div>
+
+            <div class="status-card orange">
+                <div class="status-icon">☁</div>
+                <div>
+                    <h3>Deployment</h3>
+                    <h2>Not Deployed</h2>
+                    <p>Azure deployment</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="details-grid" id="infrastructure">
+
+            <div class="panel" id="about">
+                <h2>⚙ System Information</h2>
+
+                <div class="info-row">
+                    <span>Project Name</span>
+                    <strong>Infrastructure Automation</strong>
+                </div>
+                <div class="info-row">
+                    <span>Framework</span>
+                    <strong>Flask (Python)</strong>
+                </div>
+                <div class="info-row">
+                    <span>Database</span>
+                    <strong>PostgreSQL</strong>
+                </div>
+                <div class="info-row">
+                    <span>Containerization</span>
+                    <strong>Docker</strong>
+                </div>
+                <div class="info-row">
+                    <span>IaC Tool</span>
+                    <strong>Terraform</strong>
+                </div>
+                <div class="info-row">
+                    <span>Cloud Platform</span>
+                    <strong>Microsoft Azure</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>⚡ Project Workflow</h2>
+
+                <div class="activity">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <strong>Flask Application</strong>
+                        <p>Web application development</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <strong>Docker Compose</strong>
+                        <p>Application and database services</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <strong>Terraform Infrastructure</strong>
+                        <p>Azure resource provisioning</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <span class="activity-dot"></span>
+                    <div>
+                        <strong>GitHub Actions CI/CD</strong>
+                        <p>Automated build and deployment</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Infrastructure Automation
+            <span>Built with Flask, Docker & Terraform</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
